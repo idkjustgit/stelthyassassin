@@ -36,7 +36,7 @@ func _process(delta) -> void:
 
 func _on_body_entered(body: Node):
 	print(body.get_groups())
-	if body.name == "player" and owned == false:
+	if body.is_in_group("player") and owned == false:
 		self.call_deferred("reparent", body)
 		owned = true
 		position.y -= 30

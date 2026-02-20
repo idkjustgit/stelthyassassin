@@ -25,6 +25,7 @@ enemies=""
 bosses=""
 lava="kills bosses and possibly players in the future"
 weapons=""
+player=""
 
 [rendering]
 

@@ -137,7 +137,7 @@ _data = {
 position = Vector2(-1608, -840)
 metadata/_edit_horizontal_guides_ = [-840.0]
 
-[node name="player" parent="." instance=ExtResource("1_80nbo")]
+[node name="player" parent="." groups=["player"] instance=ExtResource("1_80nbo")]
 light_mask = 3
 visibility_layer = 3
 position = Vector2(-160, -256)
@@ -256,3 +256,6 @@ position = Vector2(1368, -24)
 
 [node name="StaticBody2D3" parent="." instance=ExtResource("10_mfdv2")]
 position = Vector2(-512, -1112)
+
+[node name="StaticBody2D4" parent="." instance=ExtResource("10_mfdv2")]
+position = Vector2(-448, -304)
