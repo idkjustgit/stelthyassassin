@@ -1,0 +1,45 @@
+[gd_scene load_steps=6 format=3 uid="uid://ys16p365ql4v"]
+
+[ext_resource type="Script" uid="uid://cwhk3qkittaac" path="res://evil_kunai.gd" id="1_m7fs6"]
+[ext_resource type="Texture2D" uid="uid://c7qrd23og6lsb" path="res://pixilart-drawing (22).png" id="2_tv4bx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8cqg1"]
+size = Vector2(64, 26)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qhjb"]
+atlas = ExtResource("2_tv4bx")
+region = Rect2(25, 0, 25, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lgqml"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qhjb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="evil kunai" type="Area2D"]
+script = ExtResource("1_m7fs6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_8cqg1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, 4)
+scale = Vector2(4.48, 3.52)
+sprite_frames = SubResource("SpriteFrames_lgqml")
+
+[node name="shoot timer" type="Timer" parent="."]
+wait_time = 1.575
+autostart = true
+
+[node name="death timer" type="Timer" parent="."]
+wait_time = 0.25
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="shoot timer" to="." method="_on_shoot_timer_timeout"]
+[connection signal="timeout" from="death timer" to="." method="_on_death_timer_timeout"]

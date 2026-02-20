@@ -1,0 +1,56 @@
+[gd_scene load_steps=8 format=3 uid="uid://urtbnoa2adbw"]
+
+[ext_resource type="Script" uid="uid://drqvyvanwfp5f" path="res://dog.gd" id="1_kb3ao"]
+[ext_resource type="Texture2D" uid="uid://d1k24mn2pnj2x" path="res://pixilart-drawing (19).png" id="2_ptela"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ngebd"]
+atlas = ExtResource("2_ptela")
+region = Rect2(0, 0, 51, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jurjn"]
+atlas = ExtResource("2_ptela")
+region = Rect2(0, 0, 51, 47)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vfhn"]
+atlas = ExtResource("2_ptela")
+region = Rect2(0, 47, 51, 47)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pq3vt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ngebd")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jurjn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vfhn")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ad4jp"]
+size = Vector2(40, 40)
+
+[node name="dog" type="CharacterBody2D"]
+scale = Vector2(1.1264, 1.24341)
+script = ExtResource("1_kb3ao")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.66893e-06, -4)
+scale = Vector2(1.56863, 1.53191)
+sprite_frames = SubResource("SpriteFrames_pq3vt")
+animation = &"running"
+frame_progress = 0.100331
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, -12)
+shape = SubResource("RectangleShape2D_ad4jp")

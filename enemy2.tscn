@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3 uid="uid://nijk1m1y02ao"]
+
+[ext_resource type="Script" uid="uid://b8b0fujawl5hy" path="res://enemy_2.gd" id="1_b3jlp"]
+[ext_resource type="Texture2D" uid="uid://so2i7adehpb6" path="res://pixilart-drawing (4).png" id="2_fb6pl"]
+[ext_resource type="PackedScene" uid="uid://bxse0vaao2cxk" path="res://killzone.tscn" id="3_cp8lj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jugo2"]
+atlas = ExtResource("2_fb6pl")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b3jlp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jugo2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fb6pl"]
+size = Vector2(96, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b3jlp"]
+size = Vector2(38.2941, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cp8lj"]
+size = Vector2(36.4078, 19.9072)
+
+[node name="StaticBody2D" type="StaticBody2D" groups=["enemies"]]
+position = Vector2(8, 240)
+script = ExtResource("1_b3jlp")
+
+[node name="left check" type="RayCast2D" parent="."]
+position = Vector2(-48, 24)
+scale = Vector2(1.59712, 16.9182)
+target_position = Vector2(-75.1351, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_b3jlp")
+
+[node name="right check" type="RayCast2D" parent="."]
+position = Vector2(48, 32)
+scale = Vector2(3.17748, -12.0411)
+target_position = Vector2(32.7303, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_fb6pl")
+
+[node name="Area2D" parent="." instance=ExtResource("3_cp8lj")]
+position = Vector2(-216, -48)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2.38419e-07, 9.90718)
+shape = SubResource("RectangleShape2D_b3jlp")
+
+[node name="Area2D2" parent="." instance=ExtResource("3_cp8lj")]
+position = Vector2(144, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+position = Vector2(7.5451, -9.53674e-07)
+shape = SubResource("RectangleShape2D_cp8lj")

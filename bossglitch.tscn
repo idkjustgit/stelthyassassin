@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqolotjmnrd6b"]
+
+[ext_resource type="Script" uid="uid://1y8dqrpgjn5j" path="res://glitchboss.gd" id="1_y4icb"]
+[ext_resource type="Texture2D" uid="uid://bpag2oj5jhfmj" path="res://pixilart-drawing (34).png" id="2_cto47"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1044g"]
+radius = 24.0
+height = 112.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ldhpk"]
+radius = 24.0
+height = 112.0
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_y4icb")
+
+[node name="Pixilart-drawing(34)" type="Sprite2D" parent="."]
+position = Vector2(3, -11)
+scale = Vector2(1.06, 1.38)
+texture = ExtResource("2_cto47")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(1.00649, 1.07021)
+shape = SubResource("CapsuleShape2D_1044g")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, -8)
+scale = Vector2(1, 1.06345)
+shape = SubResource("CapsuleShape2D_ldhpk")
+
+[node name="timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

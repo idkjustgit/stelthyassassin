@@ -1,0 +1,44 @@
+[gd_scene load_steps=7 format=3 uid="uid://km8ebq7ysjvg"]
+
+[ext_resource type="PackedScene" uid="uid://bxse0vaao2cxk" path="res://killzone.tscn" id="1_888k8"]
+[ext_resource type="Script" uid="uid://xexduabk2ack" path="res://lightning.gd" id="2_auma5"]
+[ext_resource type="Texture2D" uid="uid://xjyhygxooves" path="res://pixilart-drawing (29).png" id="2_mwoj2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwoj2"]
+atlas = ExtResource("2_mwoj2")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_auma5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwoj2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m683h"]
+radius = 59.3721
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("2_auma5")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(4.00002, -4.00001)
+scale = Vector2(7.52, 7.52)
+sprite_frames = SubResource("SpriteFrames_auma5")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.6
+
+[node name="Area2D" parent="." instance=ExtResource("1_888k8")]
+position = Vector2(-16, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(2.82941, 9.90718)
+scale = Vector2(0.374984, 1.96412)
+shape = SubResource("CircleShape2D_m683h")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

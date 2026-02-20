@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://cto6hif1ks4p"]
+
+[ext_resource type="Texture2D" uid="uid://c7qrd23og6lsb" path="res://pixilart-drawing (22).png" id="1_drug5"]
+[ext_resource type="Script" uid="uid://ynottd382iuu" path="res://kunai.gd" id="1_l08ki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l08ki"]
+size = Vector2(56, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hkh8"]
+atlas = ExtResource("1_drug5")
+region = Rect2(25, 0, 25, 25)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_orag4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hkh8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="kunai" type="Area2D" groups=["weapons"]]
+light_mask = 15
+visibility_layer = 15
+z_index = 100
+z_as_relative = false
+script = ExtResource("1_l08ki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 4)
+shape = SubResource("RectangleShape2D_l08ki")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, 0)
+scale = Vector2(3.06, 2.17)
+sprite_frames = SubResource("SpriteFrames_orag4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

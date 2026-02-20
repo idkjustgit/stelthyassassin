@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bin3pa4jpgtk5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xo5xx"]
+radius = 48.6621
+
+[node name="Node2D" type="Node2D" groups=["weapons"]]
+
+[node name="Area2D" type="Area2D" parent="." groups=["weapons"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" groups=["weapons"]]
+shape = SubResource("CircleShape2D_xo5xx")

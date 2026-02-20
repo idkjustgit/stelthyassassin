@@ -1,0 +1,102 @@
+[gd_scene load_steps=12 format=3 uid="uid://b4oykxmlswaod"]
+
+[ext_resource type="Script" uid="uid://btaywrx0gq7e8" path="res://area_2d.gd" id="1_8307x"]
+[ext_resource type="Texture2D" uid="uid://eo4cmennufoi" path="res://pixilart-drawing (5).png" id="2_ds62l"]
+[ext_resource type="Script" uid="uid://x37j5k422a8t" path="res://realother.gd" id="3_ds62l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlq62"]
+size = Vector2(24, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1nx7o"]
+atlas = ExtResource("2_ds62l")
+region = Rect2(0, 50, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ifr0"]
+atlas = ExtResource("2_ds62l")
+region = Rect2(0, 0, 100, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1tjdf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1nx7o")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ifr0")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlq62"]
+atlas = ExtResource("2_ds62l")
+region = Rect2(0, 50, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ds62l"]
+atlas = ExtResource("2_ds62l")
+region = Rect2(0, 0, 100, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1nx7o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rlq62")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ds62l")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ifr0"]
+size = Vector2(32, 32)
+
+[node name="Area2D" type="Area2D"]
+script = ExtResource("1_8307x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, -8)
+shape = SubResource("RectangleShape2D_rlq62")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_1tjdf")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("3_ds62l")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="Area2D"]
+position = Vector2(496, 0)
+sprite_frames = SubResource("SpriteFrames_1nx7o")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(496, -8)
+shape = SubResource("RectangleShape2D_8ifr0")
+
+[node name="Timer2" type="Timer" parent="."]
+wait_time = 0.3
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]

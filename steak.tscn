@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8xkyjas53as3"]
+
+[ext_resource type="Texture2D" uid="uid://nf0w5p3mlauk" path="res://pixilart-drawing (20).png" id="1_x8ptn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l30vh"]
+atlas = ExtResource("1_x8ptn")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0rplr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l30vh")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="steak" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0rplr")

@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3 uid="uid://bi4f7eb137d4"]
+
+[ext_resource type="Texture2D" uid="uid://xfxqlraxbdhx" path="res://pixilart-drawing (25).png" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://cmryhdge8ia5t" path="res://button.gd" id="2_62e2m"]
+[ext_resource type="Script" uid="uid://ctlq7a4tq5d2c" path="res://button_2.gd" id="3_qtu10"]
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = 8.0
+offset_right = -56.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(584, 328)
+
+[node name="Pixilart-drawing(25)" type="Sprite2D" parent="."]
+position = Vector2(604, 384)
+scale = Vector2(12.24, 9.44)
+texture = ExtResource("1_0fbet")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 24.0
+offset_right = 736.0
+offset_bottom = 152.0
+text = "level 1"
+script = ExtResource("2_62e2m")
+
+[node name="Button2" type="Button" parent="."]
+layout_mode = 0
+offset_left = 432.0
+offset_top = 192.0
+offset_right = 736.0
+offset_bottom = 320.0
+text = "level 2"
+script = ExtResource("3_qtu10")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]
